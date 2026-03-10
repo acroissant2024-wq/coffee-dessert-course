@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咖啡店必學甜點課程</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700;900&family=Noto+Sans+TC:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE0;
+    --espresso: #2C1A0E;
+    --caramel: #C47A2B;
+    --latte: #D4A96A;
+    --milk: #FBF7EE;
+    --dark: #1A0F06;
+    --text: #3D2B1A;
+    --muted: #8C7A6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--milk);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--espresso);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(196,122,43,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--latte);
+    border: 1px solid rgba(212,169,106,0.4);
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(36px, 7vw, 76px);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--latte);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(245,239,224,0.65);
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 20px auto 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--caramel);
+    color: #fff;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 1px;
+    padding: 16px 44px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #a8621e; transform: translateY(-2px); }
+
+  .hero-note {
+    font-size: 12px;
+    color: rgba(245,239,224,0.4);
+    letter-spacing: 1px;
+  }
+
+  /* Floating coffee beans */
+  .bean {
+    position: absolute;
+    width: 8px; height: 12px;
+    border-radius: 50%;
+    background: rgba(196,122,43,0.15);
+    animation: float linear infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain {
+    background: var(--cream);
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .pain h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--espresso);
+    line-height: 1.5;
+    margin-bottom: 48px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .pain-card {
+    background: white;
+    border-left: 3px solid var(--caramel);
+    padding: 24px 20px;
+    text-align: left;
+    border-radius: 2px;
+  }
+
+  .pain-card .emoji { font-size: 28px; margin-bottom: 12px; display: block; }
+
+  .pain-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  /* ── CURRICULUM ── */
+  .curriculum {
+    background: var(--espresso);
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    color: var(--latte);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+
+  .curriculum h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 900;
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 56px;
+    line-height: 1.4;
+  }
+
+  .units {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .unit {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(245,239,224,0.1);
+    align-items: start;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .unit.visible { opacity: 1; transform: translateX(0); }
+
+  .unit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: rgba(212,169,106,0.3);
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .unit-content h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+
+  .unit-content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .unit-content ul li {
+    font-size: 13px;
+    color: rgba(245,239,224,0.6);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .unit-content ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--caramel);
+  }
+
+  /* ── WHAT YOU GET ── */
+  .includes {
+    background: var(--milk);
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .includes h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 900;
+    color: var(--espresso);
+    margin-bottom: 48px;
+  }
+
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 860px;
+    margin: 0 auto 56px;
+  }
+
+  .include-item {
+    background: white;
+    border-radius: 4px;
+    padding: 28px 20px;
+    border-top: 3px solid var(--caramel);
+  }
+
+  .include-item .icon { font-size: 32px; margin-bottom: 12px; }
+
+  .include-item h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 8px;
+  }
+
+  .include-item p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── COUNTDOWN + OFFER ── */
+  .offer {
+    background: linear-gradient(135deg, #1A0F06 0%, #2C1A0E 100%);
+    padding: 80px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .offer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(196,122,43,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .offer-tag {
+    display: inline-block;
+    background: rgba(196,122,43,0.2);
+    border: 1px solid var(--caramel);
+    color: var(--latte);
+    font-size: 11px;
+    letter-spacing: 3px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .offer h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .offer-desc {
+    color: rgba(245,239,224,0.55);
+    font-size: 14px;
+    margin-bottom: 40px;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .cd-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cd-num {
+    background: rgba(245,239,224,0.07);
+    border: 1px solid rgba(212,169,106,0.3);
+    border-radius: 6px;
+    width: 72px; height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: -1px;
+  }
+
+  .cd-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--latte);
+    text-transform: uppercase;
+  }
+
+  .cd-sep {
+    font-size: 28px;
+    color: rgba(212,169,106,0.4);
+    line-height: 72px;
+    margin-top: 0;
+    align-self: flex-start;
+    padding-top: 20px;
+  }
+
+  /* Price */
+  .price-box {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(245,239,224,0.04);
+    border: 1px solid rgba(212,169,106,0.2);
+    border-radius: 8px;
+    padding: 32px 48px;
+    margin-bottom: 40px;
+    gap: 8px;
+  }
+
+  .price-original {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .price-now {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--latte);
+    line-height: 1;
+  }
+
+  .price-now span {
+    font-size: 22px;
+    vertical-align: super;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 400;
+  }
+
+  .price-save {
+    background: var(--caramel);
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  /* Email Form */
+  .email-form {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .email-form p {
+    font-size: 14px;
+    color: rgba(245,239,224,0.6);
+    margin-bottom: 20px;
+    line-height: 1.7;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .email-input {
+    flex: 1;
+    min-width: 220px;
+    background: rgba(245,239,224,0.08);
+    border: 1px solid rgba(212,169,106,0.3);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--cream);
+    font-family: 'Noto Sans TC', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .email-input::placeholder { color: rgba(245,239,224,0.3); }
+  .email-input:focus { border-color: var(--caramel); }
+
+  .btn-submit {
+    background: var(--caramel);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .btn-submit:hover { background: #a8621e; transform: translateY(-1px); }
+
+  .form-note {
+    margin-top: 14px;
+    font-size: 11px;
+    color: rgba(245,239,224,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    background: rgba(196,122,43,0.15);
+    border: 1px solid var(--caramel);
+    border-radius: 6px;
+    padding: 20px 28px;
+    color: var(--latte);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    background: var(--cream);
+    padding: 80px 24px;
+  }
+
+  .faq h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 900;
+    color: var(--espresso);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .faq-list {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid rgba(44,26,14,0.12);
+  }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 20px 4px;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--espresso);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    line-height: 1.6;
+  }
+
+  .faq-q .arrow {
+    font-size: 18px;
+    color: var(--caramel);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .arrow { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .faq-a-inner {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.9;
+    padding: 0 4px 20px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--espresso);
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: rgba(245,239,224,0.3);
+    line-height: 2;
+  }
+
+  /* ── STICKY CTA ── */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--espresso);
+    border-top: 1px solid rgba(212,169,106,0.25);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.4s;
+    flex-wrap: wrap;
+  }
+
+  .sticky-bar.show { transform: translateY(0); }
+
+  .sticky-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--latte);
+  }
+
+  .sticky-price s {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'Noto Sans TC', sans-serif;
+    margin-right: 6px;
+  }
+
+  .sticky-bar .btn-primary { padding: 12px 32px; font-size: 14px; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .unit { grid-template-columns: 40px 1fr; gap: 0 16px; }
+    .cd-num { width: 60px; height: 60px; font-size: 26px; }
+    .price-box { padding: 24px 28px; }
+    .price-now { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating beans -->
+<div class="hero">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const hero = document.querySelector('.hero');
+      for (let i = 0; i < 18; i++) {
+        const b = document.createElement('div');
+        b.className = 'bean';
+        b.style.cssText = `
+          left:${Math.random()*100}%;
+          width:${6+Math.random()*6}px;
+          height:${9+Math.random()*8}px;
+          animation-duration:${12+Math.random()*18}s;
+          animation-delay:${-Math.random()*20}s;
+          opacity:${0.1+Math.random()*0.25};
+        `;
+        hero.appendChild(b);
+      }
+    });
+  </script>
+
+  <div class="hero-tag">線上課程 · 預錄影片 · 隨時學習</div>
+  <h1>咖啡店<em>必學</em><br>甜點實戰班</h1>
+  <p class="hero-sub">從選品邏輯到備料流程，讓你的甜點櫃<br>好做、好賣、還能穩定賺錢</p>
+  <div class="hero-cta">
+    <a href="#offer" class="btn-primary">立即索取早鳥優惠 →</a>
+    <span class="hero-note">限時折扣 · 留下Email即可鎖定價格</span>
+  </div>
+</div>
+
+<!-- Pain points -->
+<section class="pain">
+  <h2>開咖啡店，甜點卻是你最頭痛的事？</h2>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <span class="emoji">💸</span>
+      <p>外包甜點成本吃掉一半毛利，卻無法控制品質與供應穩定性</p>
+    </div>
+    <div class="pain-card">
+      <span class="emoji">📋</span>
+      <p>不知道該賣哪些款式，什麼甜點在咖啡廳才真正賣得動</p>
+    </div>
+    <div class="pain-card">
+      <span class="emoji">⏱️</span>
+      <p>備料混亂、每天從頭來，小店人手少卻沒有標準流程</p>
+    </div>
+    <div class="pain-card">
+      <span class="emoji">📸</span>
+      <p>甜點做出來了，卻不知道怎麼擺盤拍出有質感的照片</p>
+    </div>
+  </div>
+</section>
+
+<!-- Curriculum -->
+<section class="curriculum" id="curriculum">
+  <p class="section-label">Course Curriculum</p>
+  <h2>5 個單元，從思維到執行<br>完整帶你上手</h2>
+
+  <div class="units">
+    <div class="unit">
+      <div class="unit-num">01</div>
+      <div class="unit-content">
+        <h3>☕ 咖啡廳甜點思維</h3>
+        <ul>
+          <li>選品邏輯：什麼甜點適合你的店型與客群</li>
+          <li>定價策略：毛利計算、區間設定、如何定出有競爭力的價格</li>
+          <li>成本試算表實作（含Excel模板下載）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="unit">
+      <div class="unit-num">02</div>
+      <div class="unit-content">
+        <h3>🥐 必學基礎款實作示範</h3>
+        <ul>
+          <li>磅蛋糕：不容易失敗的配方與口感調整技巧</li>
+          <li>司康：外酥內軟的關鍵步驟與常見錯誤</li>
+          <li>可麗露：穩定上色、不塌陷的完整SOP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="unit">
+      <div class="unit-num">03</div>
+      <div class="unit-content">
+        <h3>🌸 季節輪替策略＋擺盤拍照</h3>
+        <ul>
+          <li>春夏秋冬甜點替換公式，讓菜單保持新鮮感</li>
+          <li>用手機拍出有質感甜點照片的3個原則</li>
+          <li>IG貼文甜點視覺技巧</li>
+        </ul>
+      </div>
+    </div>
+    <div class="unit">
+      <div class="unit-num">04</div>
+      <div class="unit-content">
+        <h3>⚙️ 備料流程與保存</h3>
+        <ul>
+          <li>前置備料時間規劃，小店一人也能做到</li>
+          <li>各類甜點保存期限與最佳狀態維持方法</li>
+          <li>冷凍出餐的實務應用與品質控管</li>
+        </ul>
+      </div>
+    </div>
+    <div class="unit">
+      <div class="unit-num">05</div>
+      <div class="unit-content">
+        <h3>🌿 特殊需求選項</h3>
+        <ul>
+          <li>無麩質甜點替代配方（不犧牲口感）</li>
+          <li>純素選項：奶蛋替代品實用指南</li>
+          <li>如何標示過敏原，建立顧客信任感</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What you get -->
+<section class="includes">
+  <h2>課程包含什麼</h2>
+  <div class="includes-grid">
+    <div class="include-item">
+      <div class="icon">🎬</div>
+      <h4>完整預錄影片</h4>
+      <p>高畫質示範影片，不限次數重複觀看，隨時暫停、倒退</p>
+    </div>
+    <div class="include-item">
+      <div class="icon">📄</div>
+      <h4>食譜PDF</h4>
+      <p>所有配方整理成可列印的食譜卡，廚房隨手可查</p>
+    </div>
+    <div class="include-item">
+      <div class="icon">📊</div>
+      <h4>成本計算表</h4>
+      <p>Excel模板，輸入食材成本立刻算出建議售價與毛利率</p>
+    </div>
+    <div class="include-item">
+      <div class="icon">♾️</div>
+      <h4>終身觀看</h4>
+      <p>一次購買，往後課程更新內容免費同步取得</p>
+    </div>
+  </div>
+  <a href="#offer" class="btn-primary" style="background:var(--espresso);">我要早鳥優惠 →</a>
+</section>
+
+<!-- Offer + Countdown + Email form -->
+<section class="offer" id="offer">
+  <div class="offer-tag">⏰ 限時早鳥價</div>
+  <h2>現在填Email，鎖定<br>早鳥折扣價格</h2>
+  <p class="offer-desc">前30名學員專屬，優惠結束後恢復原價</p>
+
+  <div class="countdown">
+    <div class="cd-block">
+      <div class="cd-num" id="cd-days">03</div>
+      <div class="cd-label">天</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-block">
+      <div class="cd-num" id="cd-hours">14</div>
+      <div class="cd-label">小時</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-block">
+      <div class="cd-num" id="cd-mins">27</div>
+      <div class="cd-label">分鐘</div>
+    </div>
+    <div class="cd-sep">:</div>
+    <div class="cd-block">
+      <div class="cd-num" id="cd-secs">00</div>
+      <div class="cd-label">秒</div>
+    </div>
+  </div>
+
+  <div class="price-box">
+    <div class="price-original">原價 NT$4,500</div>
+    <div class="price-now"><span>NT$</span>2,800</div>
+    <div class="price-save">早鳥省下 NT$1,700</div>
+  </div>
+
+  <div class="email-form" id="emailFormWrap">
+    <p>留下你的Email，開賣前我們會寄送專屬早鳥優惠碼給你，<strong style="color:var(--latte)">前30名限定</strong>，先填先鎖定。</p>
+    <div class="input-row">
+      <input type="email" class="email-input" id="emailInput" placeholder="your@email.com">
+      <button class="btn-submit" onclick="submitEmail()">立即鎖定優惠</button>
+    </div>
+    <p class="form-note">不會發送垃圾信件 · 隨時可取消訂閱</p>
+  </div>
+
+  <div class="success-msg" id="successMsg">
+    ✅ 已收到！開賣前我們會寄出你的專屬早鳥優惠碼。<br>
+    <span style="font-size:13px;opacity:0.7">請記得查收 <strong>垃圾信件夾</strong>，以免漏掉通知。</span>
+    <br><br>
+    <a id="buyBtn" href="#" class="btn-primary" style="display:inline-block;margin-top:4px;font-size:14px;">
+      現在直接購課 →
+    </a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2>常見問題</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        沒有烘焙基礎可以上嗎？
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">完全沒問題！課程從最基礎的概念開始，每個步驟都有完整示範影片。只要你有一台烤箱，就能跟著做出來。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        我還沒開咖啡店，適合上嗎？
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">非常適合！課程裡的選品邏輯和成本計算，對於規劃開店的人來說特別有價值，能幫你在開店前就建立正確的思維框架。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        早鳥優惠碼怎麼使用？
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">填完Email後，課程正式開賣時我們會寄送一組專屬優惠碼，結帳時輸入即可自動折抵。前30名限定，請盡早填寫。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        購課後可以永久觀看嗎？
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">是的，一次購買後終身不限次數觀看。往後課程若有更新內容，購課學員可免費取得。</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        可以退費嗎？
+        <span class="arrow">+</span>
+      </button>
+      <div class="faq-a">
+        <div class="faq-a-inner">因為是數位課程，購買後恕不退費。如有任何疑問，歡迎在購課前先透過Instagram私訊詢問。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 咖啡店必學甜點實戰班 · 保留所有權利</p>
+  <p style="margin-top:6px">圖片與課程內容版權所有，未經授權不得轉載</p>
+</footer>
+
+<!-- Sticky bar -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-price">
+    <s>NT$4,500</s> NT$2,800
+  </div>
+  <a href="#offer" class="btn-primary">早鳥鎖定 →</a>
+</div>
+
+<script>
+  // ── Countdown Timer ──
+  function setDeadline() {
+    const stored = localStorage.getItem('courseDeadline');
+    if (stored) return new Date(stored);
+    const d = new Date();
+    d.setDate(d.getDate() + 3);
+    d.setHours(d.getHours() + 14);
+    d.setMinutes(d.getMinutes() + 27);
+    localStorage.setItem('courseDeadline', d.toISOString());
+    return d;
+  }
+
+  const deadline = setDeadline();
+
+  function updateCd() {
+    const now = new Date();
+    let diff = Math.max(0, deadline - now);
+    const days = Math.floor(diff / 86400000); diff %= 86400000;
+    const hours = Math.floor(diff / 3600000); diff %= 3600000;
+    const mins = Math.floor(diff / 60000); diff %= 60000;
+    const secs = Math.floor(diff / 1000);
+    document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  }
+  setInterval(updateCd, 1000);
+  updateCd();
+
+  // ── 🔧 換成你的 Teachify 結帳網址 ──
+  // 拿到網址後，只要改這一行就好，其他不用動
+  const TEACHIFY_CHECKOUT_URL = 'https://YOUR_SCHOOL.teachify.io/courses/YOUR_COURSE';
+
+  // ── Email Submit ──
+  function submitEmail() {
+    const val = document.getElementById('emailInput').value.trim();
+    if (!val || !val.includes('@')) {
+      document.getElementById('emailInput').style.borderColor = '#c44';
+      return;
+    }
+    document.getElementById('emailFormWrap').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    document.getElementById('buyBtn').href = TEACHIFY_CHECKOUT_URL;
+    // In production: send to your email service / Teachify webhook
+    console.log('Email collected:', val);
+  }
+
+  // ── FAQ Accordion ──
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const a = item.querySelector('.faq-a');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.faq-a').style.maxHeight = '0';
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  }
+
+  // ── Scroll Animations ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.unit').forEach(el => observer.observe(el));
+
+  // ── Sticky Bar ──
+  window.addEventListener('scroll', () => {
+    const bar = document.getElementById('stickyBar');
+    if (window.scrollY > 400) bar.classList.add('show');
+    else bar.classList.remove('show');
+  });
+</script>
+</body>
+</html>
